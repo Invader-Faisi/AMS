@@ -64,11 +64,11 @@
                     <td class="px-6 py-4">
                         <div class="flex items-center">
                             <div class="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm shadow-sm">
-                                {{strtoupper(substr($leave->user->name, 0, 2))}}
+                                {{strtoupper(substr($leave->user?->name, 0, 2))}}
                             </div>
                             <div class="ml-4">
-                                <div class="text-sm font-semibold text-gray-900">{{$leave->user->name}}</div>
-                                <div class="text-sm text-gray-500">{{$leave->user->email}}</div>
+                                <div class="text-sm font-semibold text-gray-900">{{$leave->user?->name ?? ''}}</div>
+                                <div class="text-sm text-gray-500">{{$leave->user?->email ?? ''}}</div>
                             </div>
                         </div>
                     </td>
@@ -114,7 +114,7 @@
                             <a href="{{route('leave.edit', $leave->id)}}" class="p-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"  title="Edit Attendance">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <x-delete-modal :object="$leave" action="leave.destroy" message="Delete leave record for '{{ $leave->user->name }}'?"/>
+                            <x-delete-modal :object="$leave" action="leave.destroy" message="Delete leave record for '{{ $leave->user?->name ?? '' }}'?"/>
                             @endcan
                         </div>
                     </td>

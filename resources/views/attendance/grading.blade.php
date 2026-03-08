@@ -15,6 +15,9 @@
                 <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
                     <i class="fas fa-info-circle text-indigo-600 mr-2"></i> Grade Scale Reference
                 </h4>
+                <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                    <i class="fas fa-info-circle text-indigo-600 mr-2"></i> Calculation formula : present / working days
+                </h4>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div class="bg-white rounded-lg p-3 border-2 border-green-400 shadow-sm">
                         <div class="flex items-center justify-between mb-1">
@@ -179,6 +182,7 @@
                             <th class="px-4 py-3 text-center">Absent</th>
                             <th class="px-4 py-3 text-center">Leave</th>
                             <th class="px-4 py-3 text-center">Working Days</th>
+                            <th class="px-4 py-3 text-center">Month Days</th>
                             <th class="px-4 py-3 text-center">Attendance %</th>
                             <th class="px-4 py-3 text-center">Grade</th>
                             <th class="px-4 py-3 text-center">Status</th>
@@ -208,6 +212,7 @@
                                 <td class="px-4 py-3 text-center font-medium text-red-700">{{ $student['absent'] }}</td>
                                 <td class="px-4 py-3 text-center font-medium text-yellow-700">{{ $student['leave'] }}</td>
                                 <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $student['working_days'] }}</td>
+                                <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $student['total_days'] }}</td>
                                 <td class="px-4 py-3 text-center">
                                     <span class="font-bold {{ $student['attendance_rate'] >= 75 ? 'text-green-600' : ($student['attendance_rate'] >= 50 ? 'text-yellow-600' : 'text-red-600') }}">
                                         {{ round($student['attendance_rate'], 1) }}%

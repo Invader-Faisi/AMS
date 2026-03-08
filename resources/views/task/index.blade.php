@@ -55,7 +55,7 @@
                                 <option value="">Select User...</option>
                                 @foreach($users as $user)
                                     <option value="{{ $user->id }}" {{ old('assigned_to') == $user->id ? 'selected' : '' }}>
-                                        {{ $user->name }} (User ID: {{ $user->id }})
+                                        {{ $user->name }} (Role : {{ $user->roles->first()?->name ?? 'No Role' }})
                                     </option>
                                 @endforeach
                             </select>
